@@ -1,0 +1,194 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap");
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@theme inline {
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+  --color-border: hsl(var(--border));
+  --color-input: hsl(var(--input));
+  --color-ring: hsl(var(--ring));
+  --color-card: hsl(var(--card));
+  --color-card-foreground: hsl(var(--card-foreground));
+  --color-popover: hsl(var(--popover));
+  --color-popover-foreground: hsl(var(--popover-foreground));
+  --color-primary: hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
+  --color-secondary: hsl(var(--secondary));
+  --color-secondary-foreground: hsl(var(--secondary-foreground));
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+  --color-accent: hsl(var(--accent));
+  --color-accent-foreground: hsl(var(--accent-foreground));
+  --color-destructive: hsl(var(--destructive));
+  --color-destructive-foreground: hsl(var(--destructive-foreground));
+  --color-sidebar: hsl(var(--sidebar));
+  --color-sidebar-foreground: hsl(var(--sidebar-foreground));
+  --color-sidebar-border: hsl(var(--sidebar-border));
+  --color-sidebar-accent: hsl(var(--sidebar-accent));
+  --color-sidebar-accent-foreground: hsl(var(--sidebar-accent-foreground));
+  --font-sans: var(--app-font-sans);
+  --font-mono: var(--app-font-mono);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+:root {
+  --background: 220 16% 96%;
+  --foreground: 220 20% 12%;
+  --border: 220 14% 88%;
+  --input: 220 14% 88%;
+  --ring: 262 83% 58%;
+  --card: 0 0% 100%;
+  --card-foreground: 220 20% 12%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 220 20% 12%;
+  --primary: 262 83% 58%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 220 14% 90%;
+  --secondary-foreground: 220 20% 20%;
+  --muted: 220 14% 92%;
+  --muted-foreground: 220 12% 50%;
+  --accent: 220 14% 90%;
+  --accent-foreground: 220 20% 12%;
+  --destructive: 0 72% 51%;
+  --destructive-foreground: 0 0% 100%;
+  --sidebar: 220 14% 93%;
+  --sidebar-foreground: 220 20% 12%;
+  --sidebar-border: 220 14% 86%;
+  --sidebar-accent: 220 14% 87%;
+  --sidebar-accent-foreground: 220 20% 12%;
+  --app-font-sans: "Inter", sans-serif;
+  --app-font-mono: "JetBrains Mono", monospace;
+  --radius: 0.75rem;
+}
+
+.dark {
+  --background: 220 18% 8%;
+  --foreground: 220 14% 92%;
+  --border: 220 14% 16%;
+  --input: 220 14% 18%;
+  --ring: 262 83% 65%;
+  --card: 220 16% 11%;
+  --card-foreground: 220 14% 92%;
+  --popover: 220 16% 11%;
+  --popover-foreground: 220 14% 92%;
+  --primary: 262 83% 65%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 220 14% 15%;
+  --secondary-foreground: 220 14% 80%;
+  --muted: 220 14% 14%;
+  --muted-foreground: 220 12% 50%;
+  --accent: 220 14% 16%;
+  --accent-foreground: 220 14% 92%;
+  --destructive: 0 62% 50%;
+  --destructive-foreground: 0 0% 100%;
+  --sidebar: 220 18% 6%;
+  --sidebar-foreground: 220 14% 85%;
+  --sidebar-border: 220 14% 13%;
+  --sidebar-accent: 220 14% 12%;
+  --sidebar-accent-foreground: 220 14% 85%;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: hsl(var(--border));
+    border-radius: 3px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: hsl(var(--muted-foreground));
+  }
+}
+
+@layer utilities {
+  .prose-promptly {
+    @apply text-foreground leading-relaxed;
+  }
+  .prose-promptly p {
+    @apply mb-3 last:mb-0;
+  }
+  .prose-promptly h1,
+  .prose-promptly h2,
+  .prose-promptly h3 {
+    @apply font-semibold mt-4 mb-2;
+  }
+  .prose-promptly h1 { @apply text-xl; }
+  .prose-promptly h2 { @apply text-lg; }
+  .prose-promptly h3 { @apply text-base; }
+  .prose-promptly ul { @apply list-disc pl-5 mb-3 space-y-1; }
+  .prose-promptly ol { @apply list-decimal pl-5 mb-3 space-y-1; }
+  .prose-promptly li { @apply leading-relaxed; }
+  .prose-promptly code {
+    @apply font-mono text-sm bg-muted px-1.5 py-0.5 rounded text-primary;
+  }
+  .prose-promptly pre {
+    @apply bg-muted rounded-lg p-4 mb-3 overflow-x-auto;
+  }
+  .prose-promptly pre code {
+    @apply bg-transparent p-0 text-foreground;
+  }
+  .prose-promptly blockquote {
+    @apply border-l-2 border-primary pl-4 italic text-muted-foreground mb-3;
+  }
+  .prose-promptly strong { @apply font-semibold; }
+  .prose-promptly em { @apply italic; }
+  .prose-promptly a { @apply text-primary underline underline-offset-2; }
+  .prose-promptly table { @apply w-full mb-3 border-collapse; }
+  .prose-promptly th,
+  .prose-promptly td {
+    @apply border border-border px-3 py-2 text-sm;
+  }
+  .prose-promptly th { @apply font-semibold bg-muted; }
+  .prose-promptly hr { @apply border-border my-4; }
+}
+
+@keyframes thinking-pulse {
+  0%, 100% { opacity: 0.3; transform: scale(0.8); }
+  50% { opacity: 1; transform: scale(1); }
+}
+
+.thinking-dot {
+  animation: thinking-pulse 1.4s ease-in-out infinite;
+}
+.thinking-dot:nth-child(2) { animation-delay: 0.2s; }
+.thinking-dot:nth-child(3) { animation-delay: 0.4s; }
+
+@keyframes blink-cursor {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+.cursor-blink {
+  animation: blink-cursor 0.8s step-end infinite;
+}
+
+.message-toolbar-btn {
+  @apply h-7 w-7 rounded-md flex items-center justify-center text-muted-foreground transition-all duration-150;
+}
+.message-toolbar-btn:hover {
+  @apply bg-accent text-foreground;
+}
+
+.sidebar-chat-item {
+  @apply relative flex items-center gap-2 px-3 py-2 rounded-lg cursor-pointer transition-colors duration-150 text-sm;
+}
+.sidebar-chat-item:hover {
+  @apply bg-sidebar-accent text-sidebar-accent-foreground;
+}
+.sidebar-chat-item.active {
+  @apply bg-sidebar-accent text-sidebar-accent-foreground;
+}
